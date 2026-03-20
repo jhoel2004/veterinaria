@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tienda - FAM J VET</title>
+    <meta name="description"
+        content="Encuentra los mejores alimentos, accesorios y productos veterinarios para tu mascota en FAM J VET.">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="./assets/css/styles.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header id="header" class="header">
+        <div class="container navbar">
+            <div class="logo">
+                <a href="./index.html">FAM J VET</a>
+            </div>
+            <button class="mobile-toggle" id="mobile-toggle">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <nav class="nav-links" id="nav-links">
+                <a href="./index.html" class="nav-link">Inicio</a>
+                <a href="./servicios.html" class="nav-link">Servicios</a>
+                <a href="./productos.html" class="nav-link active">Productos</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Hero Banner -->
+    <section class="page-banner">
+        <div class="page-banner-bg">
+            <img src="./assets/img/hero_bg.png" alt="Tienda veterinaria">
+            <div class="hero-overlay"></div>
+        </div>
+        <div class="container page-banner-content fade-in">
+            <h1>Nuestra Tienda</h1>
+            <p>Los mejores productos para la salud y felicidad de tu mascota.</p>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="productos" class="products section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Catálogo de Productos</h2>
+                <p>Haz clic en un producto para ver más detalles</p>
+            </div>
+            <div class="products-container" id="products-container">
+                <!-- Skeletons / Products injected by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contacto" class="contact section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contacto</h2>
+                <p>Estamos aquí para ayudarte</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info glass-card fade-in">
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fa-solid fa-location-dot"></i></div>
+                        <div class="contact-details">
+                            <h3>Dirección</h3>
+                            <p>2VQW+2GM, Oruro</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fa-solid fa-phone"></i></div>
+                        <div class="contact-details">
+                            <h3>Teléfono</h3>
+                            <p><a href="tel:72333025" class="hover-color">72333025</a></p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fa-brands fa-whatsapp"></i></div>
+                        <div class="contact-details">
+                            <h3>WhatsApp</h3>
+                            <p><a href="https://wa.me/59172333025?text=Hola,%20me%20gustaría%20obtener%20más%20información%20sobre%20sus%20productos."
+                                    target="_blank" class="hover-color">+591 72333025</a></p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fa-solid fa-envelope"></i></div>
+                        <div class="contact-details">
+                            <h3>Email</h3>
+                            <p>info@famjvet.com</p>
+                        </div>
+                    </div>
+                    <div class="social-links mt-4">
+                        <a href="#" class="social-icon"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fa-brands fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="contact-map glass-card fade-in">
+                    <div class="map-placeholder" style="border-radius: calc(var(--radius-md) - 5px); overflow: hidden;">
+                        <iframe
+                            src="https://maps.google.com/maps?q=2VQW%2B2GM%2C%20Oruro&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                            width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <h2>FAM J VET</h2>
+                    <p>Tu mascota en las mejores manos.</p>
+                </div>
+                <div class="footer-links">
+                    <h3>Enlaces Rápidos</h3>
+                    <ul>
+                        <li><a href="./index.html">Inicio</a></li>
+                        <li><a href="./servicios.html">Servicios</a></li>
+                        <li><a href="./productos.html">Productos</a></li>
+                        <li><a href="#nosotros">Nosotros</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 FAM J VET. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Product Modal -->
+    <div class="modal" id="product-modal">
+        <div class="modal-content glass-card">
+            <button class="close-modal" id="close-modal"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-body" id="modal-body"></div>
+            <div class="modal-related">
+                <h3>Productos Relacionados</h3>
+                <div class="related-slider" id="related-slider"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contentful SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/contentful@latest/dist/contentful.browser.min.js"></script>
+    <!-- Shared UI -->
+    <script src="./assets/js/ui.js"></script>
+    <!-- Products logic -->
+    <script src="./assets/js/app.js"></script>
+</body>
+
+</html>
