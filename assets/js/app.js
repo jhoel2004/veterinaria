@@ -125,19 +125,19 @@ async function fetchProducts() {
             const fields = item.fields;
             console.log('[DEBUG] fields:', JSON.stringify(Object.keys(fields)));
 
-            // Support both 'descripcion1' and 'descripción1' (with accent)
-            // Some entries might have it missing entirely
-            const getDesc = (n) => {
-                const val = fields[`descripcion${n}`] || fields[`descripción${n}`];
-                return val ? String(val).trim() : '';
-            };
+            let rawDesc = fields.descripcion || fields.descripción || '';
+            let parsedDesc = '';
 
-            const descriptions = [
-                { title: 'Descripción 1', text: getDesc(1) },
-                { title: 'Descripción 2', text: getDesc(2) },
-                { title: 'Descripción 3', text: getDesc(3) },
-                { title: 'Descripción 4', text: getDesc(4) }
-            ].filter(d => d.text !== '');
+            if (typeof rawDesc === 'object' && rawDesc.nodeType === 'document') {
+                // It's a Rich Text Document. Extract text from paragraphs.
+                parsedDesc = rawDesc.content
+                    .map(node => node.content ? node.content.map(textNode => textNode.value).join('') : '')
+                    .filter(text => text.trim() !== '')
+                    .join('<br><br>');
+            } else {
+                // Fallback for plain text or unexpected formats
+                parsedDesc = String(rawDesc);
+            }
 
             // FOR DEBUGGING ONLY: Show raw keys on the UI so I can see what Contentful actually named them
             if (!window.DEBUG_KEYS_PRINTED) {
@@ -154,7 +154,7 @@ async function fetchProducts() {
                 id: item.sys.id,
                 name: fields.nombre || 'Producto sin nombre',
                 price: fields.precio || 0,
-                descriptions: descriptions,
+                description: parsedDesc || 'Sin descripción.',
                 image: fields.foto?.fields?.file?.url ? `https:${fields.foto.fields.file.url}` : 'https://placehold.co/400x400/2B2B2B/F5F5F5?text=No+Image'
             };
         });
@@ -172,23 +172,23 @@ async function fetchProducts() {
                 const fields = item.fields;
                 console.log('[DEBUG fallback] fields:', JSON.stringify(Object.keys(fields)));
 
-                const getDesc = (n) => {
-                    const val = fields[`descripcion${n}`] || fields[`descripción${n}`];
-                    return val ? String(val).trim() : '';
-                };
+                let rawDesc = fields.descripcion || fields.descripción || '';
+                let parsedDesc = '';
 
-                const descriptions = [
-                    { title: 'Descripción 1', text: getDesc(1) },
-                    { title: 'Descripción 2', text: getDesc(2) },
-                    { title: 'Descripción 3', text: getDesc(3) },
-                    { title: 'Descripción 4', text: getDesc(4) }
-                ].filter(d => d.text !== '');
+                if (typeof rawDesc === 'object' && rawDesc.nodeType === 'document') {
+                    parsedDesc = rawDesc.content
+                        .map(node => node.content ? node.content.map(textNode => textNode.value).join('') : '')
+                        .filter(text => text.trim() !== '')
+                        .join('<br><br>');
+                } else {
+                    parsedDesc = String(rawDesc);
+                }
 
                 return {
                     id: item.sys.id,
                     name: fields.nombre || 'Producto',
                     price: fields.precio || 0,
-                    descriptions: descriptions,
+                    description: parsedDesc || '',
                     image: fields.foto?.fields?.file?.url ? `https:${fields.foto.fields.file.url}` : 'https://placehold.co/400x400/2B2B2B/F5F5F5?text=No+Image'
                 };
             }).filter(p => p.name !== 'Producto'); // basic filter
@@ -276,17 +276,8 @@ function openModal(productId) {
     <div class="modal-details">
       <h2>${product.name}</h2>
       <p class="price">Bs. ${product.price}</p>
-      <div class="desc desc-accordion">
-        ${product.descriptions && product.descriptions.length > 0
-            ? product.descriptions.map((d, i) => `
-                <details ${i === 0 ? 'open' : ''}>
-                  <summary>${d.title} <i class="fa-solid fa-chevron-down"></i></summary>
-                  <div class="details-content">
-                    <p>${d.text}</p>
-                  </div>
-                </details>
-              `).join('')
-            : '<p>Sin descripción.</p>'}
+      <div class="desc">
+        ${product.description}
       </div>
       <a href="https://wa.me/59172333025?text=${encodeURIComponent('Hola! Quiero más info del producto: ' + product.name)}" target="_blank" class="btn btn-primary w-100">Solicitar Información</a>
     </div>

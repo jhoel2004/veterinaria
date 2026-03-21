@@ -785,69 +785,6 @@ img {
     margin-bottom: 1rem;
 }
 
-/* Accordion Styles */
-.desc-accordion {
-    margin-bottom: 1.5rem;
-}
-
-.desc-accordion details {
-    background: var(--secondary);
-    border-radius: var(--radius-sm);
-    margin-bottom: 0.5rem;
-    overflow: hidden;
-    transition: var(--transition);
-}
-
-.desc-accordion summary {
-    padding: 1rem;
-    cursor: pointer;
-    font-weight: 500;
-    color: var(--text);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    list-style: none;
-    /* Hide default triangle in many browsers */
-    user-select: none;
-}
-
-/* Hide webkit default triangle */
-.desc-accordion summary::-webkit-details-marker {
-    display: none;
-}
-
-.desc-accordion summary:hover {
-    background: rgba(255, 255, 255, 0.05);
-}
-
-.desc-accordion summary i {
-    transition: transform 0.3s ease;
-    color: var(--hover);
-}
-
-.desc-accordion details[open] summary i {
-    transform: rotate(180deg);
-}
-
-.desc-accordion details .details-content {
-    padding: 0 1rem 1rem 1rem;
-    color: var(--light);
-    font-size: 0.95rem;
-    line-height: 1.6;
-    animation: fadeInDown 0.3s ease forwards;
-}
-
-@keyframes fadeInDown {
-    from {
-        opacity: 0;
-        transform: translateY(-10px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
 
 .modal-details .desc {
     color: var(--light);
