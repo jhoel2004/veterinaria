@@ -123,19 +123,19 @@ async function fetchProducts() {
         productsData = entries.items.map(item => {
             // Safely extract data
             const fields = item.fields;
-            // Gather all non-empty descriptions in order
-            const descriptions = [
-                fields.descripcion1,
-                fields.descripcion2,
-                fields.descripcion3,
-                fields.descripcion4
-            ].filter(d => d && d.trim() !== '');
+            console.log('[DEBUG] fields:', JSON.stringify(Object.keys(fields)));
+
+            // Support both 'descripcion1' and 'descripción1' (with accent)
+            const getDesc = (n) => fields[`descripcion${n}`] || fields[`descripción${n}`] || '';
+
+            const descriptions = [getDesc(1), getDesc(2), getDesc(3), getDesc(4)]
+                .filter(d => d && d.trim() !== '');
 
             return {
                 id: item.sys.id,
                 name: fields.nombre || 'Producto sin nombre',
                 price: fields.precio || 0,
-                descriptions: descriptions,  // array of up to 4 descriptions
+                descriptions: descriptions,
                 image: fields.foto?.fields?.file?.url ? `https:${fields.foto.fields.file.url}` : 'https://placehold.co/400x400/2B2B2B/F5F5F5?text=No+Image'
             };
         });
@@ -151,12 +151,11 @@ async function fetchProducts() {
             const fallbackEntries = await client.getEntries();
             productsData = fallbackEntries.items.map(item => {
                 const fields = item.fields;
-                const descriptions = [
-                    fields.descripcion1,
-                    fields.descripcion2,
-                    fields.descripcion3,
-                    fields.descripcion4
-                ].filter(d => d && d.trim() !== '');
+                console.log('[DEBUG fallback] fields:', JSON.stringify(Object.keys(fields)));
+
+                const getDesc = (n) => fields[`descripcion${n}`] || fields[`descripción${n}`] || '';
+                const descriptions = [getDesc(1), getDesc(2), getDesc(3), getDesc(4)]
+                    .filter(d => d && d.trim() !== '');
 
                 return {
                     id: item.sys.id,
