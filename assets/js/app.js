@@ -257,9 +257,16 @@ function openModal(productId) {
     <div class="modal-details">
       <h2>${product.name}</h2>
       <p class="price">Bs. ${product.price}</p>
-      <div class="desc">
+      <div class="desc desc-accordion">
         ${product.descriptions && product.descriptions.length > 0
-            ? product.descriptions.map(d => `<p>${d}</p>`).join('')
+            ? product.descriptions.map((d, i) => `
+                <details ${i === 0 ? 'open' : ''}>
+                  <summary>Descripción ${i + 1} <i class="fa-solid fa-chevron-down"></i></summary>
+                  <div class="details-content">
+                    <p>${d}</p>
+                  </div>
+                </details>
+              `).join('')
             : '<p>Sin descripción.</p>'}
       </div>
       <a href="https://wa.me/59172333025?text=${encodeURIComponent('Hola! Quiero más info del producto: ' + product.name)}" target="_blank" class="btn btn-primary w-100">Solicitar Información</a>
