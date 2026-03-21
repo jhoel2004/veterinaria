@@ -126,10 +126,14 @@ async function fetchProducts() {
             console.log('[DEBUG] fields:', JSON.stringify(Object.keys(fields)));
 
             // Support both 'descripcion1' and 'descripción1' (with accent)
-            const getDesc = (n) => fields[`descripcion${n}`] || fields[`descripción${n}`] || '';
+            // Some entries might have it missing entirely
+            const getDesc = (n) => {
+                const val = fields[`descripcion${n}`] || fields[`descripción${n}`];
+                return val ? String(val).trim() : '';
+            };
 
             const descriptions = [getDesc(1), getDesc(2), getDesc(3), getDesc(4)]
-                .filter(d => d && d.trim() !== '');
+                .filter(d => d !== '');
 
             return {
                 id: item.sys.id,
@@ -153,9 +157,13 @@ async function fetchProducts() {
                 const fields = item.fields;
                 console.log('[DEBUG fallback] fields:', JSON.stringify(Object.keys(fields)));
 
-                const getDesc = (n) => fields[`descripcion${n}`] || fields[`descripción${n}`] || '';
+                const getDesc = (n) => {
+                    const val = fields[`descripcion${n}`] || fields[`descripción${n}`];
+                    return val ? String(val).trim() : '';
+                };
+
                 const descriptions = [getDesc(1), getDesc(2), getDesc(3), getDesc(4)]
-                    .filter(d => d && d.trim() !== '');
+                    .filter(d => d !== '');
 
                 return {
                     id: item.sys.id,
