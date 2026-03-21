@@ -132,8 +132,23 @@ async function fetchProducts() {
                 return val ? String(val).trim() : '';
             };
 
-            const descriptions = [getDesc(1), getDesc(2), getDesc(3), getDesc(4)]
-                .filter(d => d !== '');
+            const descriptions = [
+                { title: 'Descripción 1', text: getDesc(1) },
+                { title: 'Descripción 2', text: getDesc(2) },
+                { title: 'Descripción 3', text: getDesc(3) },
+                { title: 'Descripción 4', text: getDesc(4) }
+            ].filter(d => d.text !== '');
+
+            // FOR DEBUGGING ONLY: Show raw keys on the UI so I can see what Contentful actually named them
+            if (!window.DEBUG_KEYS_PRINTED) {
+                setTimeout(() => {
+                    const testDiv = document.createElement('div');
+                    testDiv.style = "background: red; color: white; padding: 10px; margin-bottom: 20px; width: 100%; grid-column: 1/-1;";
+                    testDiv.innerHTML = "<b>KEYS RECEIVED:</b> " + Object.keys(fields).join(', ');
+                    document.getElementById('products-container').prepend(testDiv);
+                    window.DEBUG_KEYS_PRINTED = true;
+                }, 1000);
+            }
 
             return {
                 id: item.sys.id,
@@ -162,8 +177,12 @@ async function fetchProducts() {
                     return val ? String(val).trim() : '';
                 };
 
-                const descriptions = [getDesc(1), getDesc(2), getDesc(3), getDesc(4)]
-                    .filter(d => d !== '');
+                const descriptions = [
+                    { title: 'Descripción 1', text: getDesc(1) },
+                    { title: 'Descripción 2', text: getDesc(2) },
+                    { title: 'Descripción 3', text: getDesc(3) },
+                    { title: 'Descripción 4', text: getDesc(4) }
+                ].filter(d => d.text !== '');
 
                 return {
                     id: item.sys.id,
@@ -261,9 +280,9 @@ function openModal(productId) {
         ${product.descriptions && product.descriptions.length > 0
             ? product.descriptions.map((d, i) => `
                 <details ${i === 0 ? 'open' : ''}>
-                  <summary>Descripción ${i + 1} <i class="fa-solid fa-chevron-down"></i></summary>
+                  <summary>${d.title} <i class="fa-solid fa-chevron-down"></i></summary>
                   <div class="details-content">
-                    <p>${d}</p>
+                    <p>${d.text}</p>
                   </div>
                 </details>
               `).join('')
