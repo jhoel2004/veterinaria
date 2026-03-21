@@ -5,7 +5,7 @@
 
 // API CONFIG
 const SPACE_ID = 'vhmdy348qet8';
-const ACCESS_TOKEN = '1MxVVaJF3hdMEC7onLucuB1n4hvBKraOYtxQK1kQ7WI';
+const ACCESS_TOKEN = 'oWGV8zysRlSdov2-GAVkCXH_whhNxWjk7RXWdI9_EwM';
 
 let client;
 let productsData = [];
@@ -123,11 +123,19 @@ async function fetchProducts() {
         productsData = entries.items.map(item => {
             // Safely extract data
             const fields = item.fields;
+            // Gather all non-empty descriptions in order
+            const descriptions = [
+                fields.descripcion1,
+                fields.descripcion2,
+                fields.descripcion3,
+                fields.descripcion4
+            ].filter(d => d && d.trim() !== '');
+
             return {
                 id: item.sys.id,
                 name: fields.nombre || 'Producto sin nombre',
                 price: fields.precio || 0,
-                description: fields.descripcion || 'Sin descripción.',
+                descriptions: descriptions,  // array of up to 4 descriptions
                 image: fields.foto?.fields?.file?.url ? `https:${fields.foto.fields.file.url}` : 'https://placehold.co/400x400/2B2B2B/F5F5F5?text=No+Image'
             };
         });
@@ -143,11 +151,18 @@ async function fetchProducts() {
             const fallbackEntries = await client.getEntries();
             productsData = fallbackEntries.items.map(item => {
                 const fields = item.fields;
+                const descriptions = [
+                    fields.descripcion1,
+                    fields.descripcion2,
+                    fields.descripcion3,
+                    fields.descripcion4
+                ].filter(d => d && d.trim() !== '');
+
                 return {
                     id: item.sys.id,
                     name: fields.nombre || 'Producto',
                     price: fields.precio || 0,
-                    description: fields.descripcion || '',
+                    descriptions: descriptions,
                     image: fields.foto?.fields?.file?.url ? `https:${fields.foto.fields.file.url}` : 'https://placehold.co/400x400/2B2B2B/F5F5F5?text=No+Image'
                 };
             }).filter(p => p.name !== 'Producto'); // basic filter
@@ -236,7 +251,9 @@ function openModal(productId) {
       <h2>${product.name}</h2>
       <p class="price">Bs. ${product.price}</p>
       <div class="desc">
-        ${formatDescription(product.description)}
+        ${product.descriptions && product.descriptions.length > 0
+            ? product.descriptions.map(d => `<p>${d}</p>`).join('')
+            : '<p>Sin descripción.</p>'}
       </div>
       <a href="https://wa.me/59172333025?text=${encodeURIComponent('Hola! Quiero más info del producto: ' + product.name)}" target="_blank" class="btn btn-primary w-100">Solicitar Información</a>
     </div>
