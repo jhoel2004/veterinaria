@@ -4,8 +4,8 @@
  */
 
 // API CONFIG
-const SPACE_ID = 'ydxmbee1m9eh';
-const ACCESS_TOKEN = '-SJFkSjPM_Y1YSwDKn_XPIPR8bhI6gUSuziI7GBYPDc';
+const SPACE_ID = 'vhmdy348qet8';
+const ACCESS_TOKEN = '1MxVVaJF3hdMEC7onLucuB1n4hvBKraOYtxQK1kQ7WI';
 
 let client;
 let productsData = [];
